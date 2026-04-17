@@ -1,0 +1,257 @@
+STYLE GUIDE — Analítica Predictiva / Savia Salud
+Stack
+Framework	Next.js 16 + React 19
+CSS	Tailwind CSS v4 (@tailwindcss/postcss)
+Animaciones	Framer Motion
+Iconos	Lucide React
+Paleta de Colores
+Pega esto en tu globals.css:
+
+
+:root {
+  /* Fondos — de más oscuro a más claro */
+  --bg:      #060608;   /* fondo base, casi negro */
+  --surface: #0C0D12;   /* superficies secundarias */
+  --card:    #10111A;   /* tarjetas */
+  --muted:   #13141F;   /* elementos atenuados */
+
+  /* Bordes */
+  --border:        #1C1E2E;
+  --border-bright: rgba(0, 212, 255, 0.15);
+
+  /* Texto */
+  --text:   #F0F2FF;   /* principal — blanco cálido */
+  --subtle: #8892B0;   /* secundario — gris azulado */
+
+  /* Acentos neón */
+  --cyan:   #00D4FF;   /* acento primario */
+  --blue:   #0066FF;
+  --indigo: #5B5FEF;
+  --purple: #8B5CF6;
+
+  /* Estado */
+  --green:  #00FF88;   /* éxito */
+  --amber:  #FFB300;   /* advertencia */
+  --danger: #FF4466;   /* error/crítico */
+  --orange: #FF6644;
+
+  --accent: var(--cyan);
+}
+Mapa semántico de color
+Color	Uso
+--cyan (#00D4FF)	CTA primario, highlight, acento principal
+--green (#00FF88)	Métricas positivas, éxito
+--danger (#FF4466)	Alertas, estados negativos
+--amber (#FFB300)	Advertencias secundarias
+--purple (#8B5CF6)	Acentos terciarios
+--subtle (#8892B0)	Texto secundario, labels
+Tipografía
+Fuentes (Google Fonts)
+
+// app/layout.tsx
+import { Space_Grotesk, JetBrains_Mono } from 'next/font/google'
+
+const body = Space_Grotesk({
+  subsets: ['latin'],
+  weight: ['300','400','500','600','700'],
+  variable: '--font-body',
+  display: 'swap',
+})
+
+const code = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['300','400','500','600'],
+  variable: '--font-code',
+  display: 'swap',
+})
+Fuente	Variable	Uso
+Space Grotesk	--font-body	Títulos, cuerpo, UI general
+JetBrains Mono	--font-code	Datos, badges, labels técnicos, código
+Escala tipográfica
+
+/* Hero H1 */
+font-size: clamp(2.8rem, 7.5vw, 5.2rem);
+font-weight: 700;
+line-height: 1.06;
+letter-spacing: -0.025em;
+
+/* H2 secciones */
+font-size: clamp(2.2rem, 5vw, 3.5rem);
+font-weight: 700;
+line-height: 1.1;
+letter-spacing: -0.022em;
+
+/* Body grande */
+font-size: 1.05–1.18rem;
+line-height: 1.72;
+
+/* Body regular */
+font-size: 0.85rem;
+line-height: 1.65;
+
+/* Labels / badges */
+font-size: 0.68–0.75rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+font-family: var(--font-code);
+Gradiente de texto (clave visual)
+
+.grad-text {
+  background: linear-gradient(90deg, #00D4FF 0%, #0066FF 60%, #8B5CF6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+Layout y Espaciado
+
+Contenedor máximo:  max-w-5xl   (1024px)
+Padding secciones:  py-28 px-6  (112px vertical / 24px horizontal)
+Gap grids:          gap-4 a gap-8
+Padding tarjetas:   p-7 a p-8   (1.75–2rem)
+Grids responsivos
+
+grid md:grid-cols-2 gap-4     /* 2 columnas */
+grid md:grid-cols-3 gap-5     /* 3 columnas */
+grid grid-cols-2 md:grid-cols-4 gap-3   /* 4 columnas */
+Componentes Base
+Tarjeta
+
+.card {
+  background: var(--card);           /* #10111A */
+  border: 1px solid var(--border);   /* #1C1E2E */
+  border-radius: 14px;               /* rounded-xl */
+  padding: 1.75rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  border-color: rgba(0, 212, 255, 0.2);
+  box-shadow: 0 0 32px rgba(0, 212, 255, 0.07);
+}
+Badge (pill)
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(0, 212, 255, 0.06);
+  border: 1px solid rgba(0, 212, 255, 0.18);
+  color: var(--cyan);
+  font-family: var(--font-code);
+  letter-spacing: 0.05em;
+}
+Section label (etiqueta encima de título)
+
+.section-label {
+  font-size: 0.68rem;
+  padding: 4px 14px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--subtle);
+  font-family: var(--font-code);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+Botón primario
+
+.btn-primary {
+  background: linear-gradient(135deg, #00D4FF, #0066FF);
+  box-shadow: 0 0 32px rgba(0, 212, 255, 0.35);
+  padding: 0.75rem 2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #060608;
+}
+Fondo con grid sutil
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+Blobs animados (fondo hero)
+
+// Azul — arriba izquierda
+<motion.div
+  animate={{ scale: [1, 1.1, 1], opacity: [0.5, 0.8, 0.5] }}
+  transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+  style={{
+    position: 'absolute', top: '-20%', left: '-10%',
+    width: '60%', height: '60%',
+    background: 'radial-gradient(circle, rgba(0,102,255,0.06) 0%, transparent 65%)',
+    borderRadius: '50%',
+  }}
+/>
+// Cyan — abajo derecha
+<motion.div
+  animate={{ scale: [1, 1.15, 1], opacity: [0.4, 0.7, 0.4] }}
+  transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 3 }}
+  style={{
+    position: 'absolute', bottom: '-20%', right: '-10%',
+    width: '55%', height: '55%',
+    background: 'radial-gradient(circle, rgba(0,212,255,0.05) 0%, transparent 65%)',
+    borderRadius: '50%',
+  }}
+/>
+Animaciones
+FadeIn scroll-triggered (wrapper universal)
+
+// components/FadeIn.tsx
+import { motion, useInView } from 'framer-motion'
+import { useRef } from 'react'
+
+export function FadeIn({ children, delay = 0 }) {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, margin: '-80px' })
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 28 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.65, delay, ease: [0.25, 0.46, 0.45, 0.94] }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+Delays de entrada en sección
+
+Título:    delay: 0
+Subtítulo: delay: 0.08
+Item 1:    delay: 0.12
+Item 2:    delay: 0.20
+Item 3:    delay: 0.28
+Hover en tarjetas
+
+whileHover={{ y: -5 }}
+transition={{ duration: 0.2 }}
+Efectos Visuales
+
+/* Glow */
+.glow-cyan { box-shadow: 0 0 24px rgba(0, 212, 255, 0.25); }
+.glow-blue { box-shadow: 0 0 24px rgba(0, 102, 255, 0.25); }
+
+/* Scrollbar custom */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,212,255,0.3); }
+
+/* Scroll suave */
+html { scroll-behavior: smooth; }
+Instalación mínima
+
+npx create-next-app@latest --typescript --tailwind --app
+npm install framer-motion lucide-react
+
+// package.json — versiones exactas usadas
+"next": "^16.2.3",
+"react": "^19.2.4",
+"framer-motion": "latest",
+"lucide-react": "latest",
+"@tailwindcss/postcss": "^4"
